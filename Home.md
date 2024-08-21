@@ -6,8 +6,9 @@ Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se o
 Nykyisin käytetään rinnan kahta eilaista IP-osoitejärjestelmää **IPv6** ja **IPv4**.
 Ipv6 on uudempi standardi, jossa osoitten pituus 128 bittiä, josta 48 bittiä on koneen verkkokortin osoitetta. Pääosa järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä IP-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellaan ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteeseen ja mitkä ovat koneen osoitetta verkon sisällä. Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control)
 
+##Luokan A253 koneen asetukset
 
-***
+```shell
 Windows IP Configuration
 
    Host Name . . . . . . . . . . . . : A253-08
@@ -67,6 +68,6 @@ Ethernet adapter vEthernet (Default Switch):
    DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2D-E1-36-17-84-A9-3E-8C-24-26
    NetBIOS over Tcpip. . . . . . . . : Enabled
 PS C:\Users\KemppainenNiko>
-***
+```
 
 ![Luokanverkko](https://github.com/user-attachments/assets/5f517ea0-ce50-44e6-ac8c-9b2a250326bc)
