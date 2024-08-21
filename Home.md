@@ -6,7 +6,8 @@ Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se o
 Nykyisin käytetään rinnan kahta eilaista IP-osoitejärjestelmää **IPv6** ja **IPv4**.
 Ipv6 on uudempi standardi, jossa osoitten pituus 128 bittiä, josta 48 bittiä on koneen verkkokortin osoitetta. Pääosa järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä IP-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellaan ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteeseen ja mitkä ovat koneen osoitetta verkon sisällä. Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control)
 
-##Luokan A253 koneen asetukset
+##Luokan A253 koneen asetukset:
+`ipconfig /all`-komennolla katsottuna koneen verkkoasetukset ovat seuraavat:
 
 ```shell
 Windows IP Configuration
@@ -71,3 +72,31 @@ PS C:\Users\KemppainenNiko>
 ```
 
 ![Luokanverkko](https://github.com/user-attachments/assets/5f517ea0-ce50-44e6-ac8c-9b2a250326bc)
+
+##Ipv4-osoitteet
+IPv4 osoitteessa on 32 bittiä. Osoite koostuu koneosasta (host) ja verkko-osasta (network). Teoriassa vorkko-osassa voi olla 1-31 bittiä, mutta käytännössä raja yleensä vedetään 8 bitin välein, jolloin puhutaan ##luokallisista"" (class based) osoitteista. Reitittimisä ja operaattoiden asiaksverkoissa käytetään yleensä **luokattomia** (Classless Inter Domain Routing, CIDR) osoitteita, joissa maski määritellään tarpeen mukaan.
+
+### Luokalliset IP-osoitteet
+| Luokka | Bittimaski | Desimaalimaski | Osoitealue |
+|---|---|---|---|
+A | /8 | 255.0.0.0 | 0.0.0.0 - 127.255.255.255 | 16milj.
+B | /16 | 255.255.0.0 | 128.0.0.0 - 191.255.255.255 | 65 536
+C | /24 | 255.255.255.0 | 192.0.0.0 - 233.255.255.255 | 256
+
+Näiden lisäksi on myös D- ja E-luokka. Ne eivät kuitenkaan ota kantaa verkkobittien määrään. D-luokka on ryhmäosoitteita varten (multicast group.) Osoitteen alkuosa (ensinmmäinen oktetti) on väliltä 224-239. E-luokka (Experimental) on tarkoitettu tilapäiseen käyttöön, kun kehitetään uusia protokollia.
+
+### Luokattomat osoitteet
+Luokallisia osoitteita käytettäessä konemäärät ovat joko liian suuria tia liian pieniä. Suuret osoitesarjat (A- ja B-luokat) voidaan jakaa pienempiin osiin, jolloin puhutaan aliverkottamisesta (subnetting) tai pieniä osoitesarjoja voi yhdistää suuremmaksi verkoksi yliverkottamalla (supernetting)
+
+Esimerkiksi jaetaan A-luokka kahdeksi n. 8 miljoonan koneen verkoksi
+
+Alkuperäinen A-luokka `10.0.0.0/8` 16 miljoonaa konetta. Desimaalimaski on 255.0.0.0 /255 on binäärilukuna 11111111
+eli 8kpl 1-bittejä.
+
+Jaetaan verkko kahtia lisäämällä maskiin 1 bitti `1.0.0.0/9` ja iisu desimaalimaski on ´255.128.0.0`
+
+`11111111 00000000 00000000 00000000` on 8 bitin maski ja desimaaliesityksenä `255.0.0.0`
+`11111111 10000000 00000000 00000000` on 9 bitin maski ja se desimaalimaskina 255.128.0.0`
+
+> :bulb: Oktetti tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla myös lyhyempi tai pidempi. Oktetti, jossa kaikki bitit ovat 1-bittejä on desimaalilukuna 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
+
