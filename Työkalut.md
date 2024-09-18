@@ -45,7 +45,7 @@ Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora j
  
 Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
 ```
-PS C:\Users\aamu.jouste> nslookup
+PS C:\Users\niko.kemppainen> nslookup
 Default Server:  DC1.starasoft.intra
 Address:  10.66.0.2
  
