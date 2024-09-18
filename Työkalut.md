@@ -1,0 +1,89 @@
+# Verkon vianhaku
+Käyttöjärjestelmä tarjoaa verkon toiminnan selvittämiseen ja vianhakuun valmiit perustyökalut. Ne ovat pääosin komentopohjaisia.
+ 
+| Ohjelma | Käyttötarkoitus |
+|---|---|
+PING (Packet Internet Grouper) | Lähettää yhteyden testauspaketin kohdejärjestelmälle
+NSLOOKUP | Lähettää kyselyitä DNS-palvelimille
+NETSTAT | Selvittää yhteyksien tilan ja kuuntelussa olevat palvelinportit
+IPCONFIG (Windows)/IFCONFIG (Linux) | Koneen IP-asetukset ja MAC-osoitteet
+TRACERT | Reitityksen selvittämiseen oman ja kohdejärjestelmän välillä
+ROUTE | Oman koneen reititystaulun tutkiminen ja muokkaus
+ARP | IP-MAC-osoiteparien selvittäminen
+ 
+## PING
+Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan testata, ohjelma lähettää ICMP Echo Request -viestinä testipaketin vastaanottajalle. Vastaanottaja lähettää (jos haluaa) paketin takaisin ICMP Echo Reply -viestinä. Komennolla voi selvittää nopeasti toimivatko IP-verkon peruspalvelut.
+ 
+`ping www.raseko.fi` selvittää saadaanko DNS-palvelusta tieto koneen IP-osoitteesta. Jos saadaan IP-osoite, DNS-palvelin toimii. Tarvittaessa selvitetään, onko IP-osoite oikein käyttämällä NS-LOOKUP -komentoa.
+`ping 10.66.0.2` selvittää muodostuuko yhteys tiettyyn IP-osoitteeseen. Pääsääntönä palomuureissa on se, että palvelimet vastaavat IMCH Echo -viesteihin ja työasemat eivät.
+ 
+`ping /?` näyttää komennon syntaksin ja käytettävissä olevat parametrit.
+ 
+```
+PS C:\Users\aamu.jouste> ping /?
+ 
+Usage: ping [-t] [-a] [-n count] [-l size] [-f] [-i TTL] [-v TOS]
+            [-r count] [-s count] [[-j host-list] | [-k host-list]]
+            [-w timeout] [-R] [-S srcaddr] [-c compartment] [-p]
+            [-4] [-6] target_name
+ 
+Options:
+    -t             Ping the specified host until stopped.
+                   To see statistics and continue - type Control-Break;
+                   To stop - type Control-C.
+    -a             Resolve addresses to hostnames.
+    -n count       Number of echo requests to send.
+    -l size        Send buffer size.
+    -f             Set Don't Fragment flag in packet (IPv4-only).
+    -i TTL         Time To Live.
+```
+ 
+Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
+ 
+## NSLOOKUP
+Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora ja interaktiivinen tila. `nslookup www.raseko.fi` selvittää oletusnimipalvelimelta, mitä IP-osoitetta kohdejärjestelmä käyttää. `nslookup` käynnistää interaktiivisen tilan, jossa voi kysyä useamman koneen tietoja tai hakea muita kuin osoitetietueita DNS-palvelimelta. Interaktiivisesta tilastata poistutaan `exit`-komennolla.
+ 
+Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
+```
+PS C:\Users\aamu.jouste> nslookup
+Default Server:  DC1.starasoft.intra
+Address:  10.66.0.2
+ 
+> help
+Commands:   (identifiers are shown in uppercase, [] means optional)
+NAME            - print info about the host/domain NAME using default server
+NAME1 NAME2     - as above, but use NAME2 as server
+help or ?       - print info on common commands
+set OPTION      - set an option
+    all                 - print options, current server and host
+    [no]debug           - print debugging information
+    [no]d2              - print exhaustive debugging information
+    [no]defname         - append domain name to each query
+    [no]recurse         - ask for recursive answer to query
+    [no]search          - use domain search list
+    [no]vc              - always use a virtual circuit
+    domain=NAME         - set default domain name to NAME
+    srchlist=N1[/N2/.../N6] - set domain to N1 and search list to N1,N2, etc.
+    root=NAME           - set root server to NAME
+    retry=X             - set number of retries to X
+    timeout=X           - set initial time-out interval to X seconds
+    type=X              - set query type (ex. A,AAAA,A+AAAA,ANY,CNAME,MX,NS,PTR,SOA,SRV)
+    querytype=X         - same as type
+    class=X             - set query class (ex. IN (Internet), ANY)
+    [no]msxfr           - use MS fast zone transfer
+    ixfrver=X           - current version to use in IXFR transfer request
+server NAME     - set default server to NAME, using current default server
+lserver NAME    - set default server to NAME, using initial server
+root            - set current default server to the root
+ls [opt] DOMAIN [> FILE] - list addresses in DOMAIN (optional: output to FILE)
+    -a          -  list canonical names and aliases
+    -d          -  list all records
+    -t TYPE     -  list records of the given RFC record type (ex. A,CNAME,MX,NS,PTR etc.)
+view FILE           - sort an 'ls' output file and view it with pg
+exit            - exit the program
+```
+`nslookup [www.raseko.fi](https://www.raseko.fi/) 8.8.8.8` komennolla kysytään rasekon web-palvelimen tietoja Googlen DNS-palvelimelta `8.8.8.8`.
+ 
+![DNSForward](https://github.com/user-attachments/assets/8b85f6e2-9c48-4450-a29e-9e47cdf067c4)
+ 
+Koneen asetuksissa on määritelty käytettävissä olevay DNS-palvelimet. Yleensä ne ovat AD-integroidut oman sisäverkon DNS-palvelimet. Niiden tehtävänä on vastata oman ogranisaation koneita koiskeviin kyselyihin. Jos kysytään ulkopuolisten (internetissä olevien) koneiden osoitteita, kysely ohjataan oman operaattorin DNS-palvelimille. Niiden välimuistista teito löytyy suurella todennäköisyydellä Jos tietoa ei saada, kysytään osoitetta juuitason palvelimilta.
